@@ -6,7 +6,7 @@
 
 I am a final-year engineering student at **ENSAM Meknès** (GEDI: electromechanical engineering and industrial digitalization, class of 2027). My work follows one thread: taking a signal off a machine and turning it into an indicator someone can act on, through PLCs, industrial networks, data pipelines and dashboards, with a growing focus on OT network security.
 
-> **Open to a 6-month end-of-studies internship (PFE) from February 2027**, in Morocco or abroad: industrial automation, SCADA / IIoT supervision and its security, smart factory, embedded and edge.
+> **Open to a 6-month end-of-studies internship (PFE) from February 2027**, in Morocco or abroad: industrial automation, SCADA / IIoT supervision and its security, energy management (EMS), smart factory, embedded and edge.
 >
 > [Contact me on LinkedIn](https://www.linkedin.com/in/iliass-kaouachi)
 
@@ -26,11 +26,21 @@ flowchart LR
 
 | Point | Result |
 |---|---|
-| **Latency** | 7.08 s worst case, against a 10 s requirement across the fleet |
-| **Validation** | Node tested on a real welder; fleet reproduced with a 122-machine simulator and 18 unit tests |
-| **Architecture choice** | LoRa ruled out by calculation: the ETSI EN 300 220 duty cycle allows 36 s polling at best |
+| **Latency** | 9.08 s worst-case latency budget, against a 10 s requirement across the fleet |
+| **Validation** | Node tested on a real welder; fleet reproduced with a 124-machine simulator and 23 unit tests |
+| **Architecture choice** | LoRa ruled out by calculation: the ETSI EN 300 220 duty cycle allows 39 s polling at best |
 | **Data model** | Idempotent absolute counters and a machine state packed into one integer; stored volume divided by 21 |
 | **Hardware** | Design note for the node: 5 kV isolation, IEC 60664-1 |
+
+### Forge Énergie: local-first energy management system · ENSAM Meknès, 2026
+
+[`energy-platform`](https://github.com/K-171/energy-platform): an industrial EMS for the Forge & Foundry workshop, running on a single **Raspberry Pi 4** (~77 MB RAM). Python / FastAPI, SQLite in WAL mode, React / TypeScript.
+
+- Ingests **Schneider PowerLogic PM5110** snapshots (Modbus RTU, bridged by Node-RED) and subscribe-only **MQTT 3.1.1** telemetry for PV and water.
+- ONEE time-of-use billing (HC / HPL / HP) in exact `Decimal` arithmetic, frozen as PDF; power quality and ONEE cos φ audit, sizing no capacitor bank when the load is already capacitive (`Q < 0`); optimal subscribed power `P_s`; BESS replay and load-shifting simulator; ISO 50001 CUSUM.
+- Honest about its data: missing intervals stay `null`, implausible jumps are quarantined.
+- Analytics in pure Python, without NumPy, scikit-learn or GPU: 48 h load and PV forecasts (a ridge model is kept only when it beats the physical model out of sample), anomaly detection, k-means++ regime disaggregation (NILM-lite).
+- 339 passing tests (280 backend, 59 frontend).
 
 ### VCU digital twin · InnovAM'26 (Stellantis × ENSAM Meknès), 1st prize as a team
 
@@ -72,15 +82,16 @@ Tools I built to solve a concrete problem on site. Web development is not my fie
 |---|---|
 | **Automation & supervision** | TIA Portal V16 (S7-1200, SCL, Ladder), PLCSIM, WinCC Advanced, Schneider TSX (PL7 Pro), hierarchical Grafcet |
 | **Industrial networks & IIoT** | OPC UA, Modbus RTU/TCP, MQTT, PROFINET, PROFIBUS DP, AS-i, Node-RED, KEPServerEX |
-| **Data** | InfluxDB (Flux), Grafana, SQL (PostgreSQL, SQLite), Python, OEE / KPI dashboards, Asset Administration Shell |
+| **Data** | InfluxDB (Flux), Grafana, SQL (PostgreSQL, SQLite), Python, FastAPI, OEE / KPI dashboards, Asset Administration Shell |
 | **OT networks & security** | IT / DMZ / OT architecture, VLAN, ACL, VPN, Cisco ASA, SCALANCE S615, pfSense, Wireshark, Nmap; IEC 62443 fundamentals |
-| **Embedded & simulation** | ESP32, Arduino, 68HC11 (assembly), KiCad, MATLAB/Simulink, ANSYS Fluent and Mechanical, SolidWorks |
+| **Embedded & simulation** | ESP32, Raspberry Pi, Arduino, 68HC11 (assembly), KiCad, MATLAB/Simulink, ANSYS Fluent and Mechanical, SolidWorks |
 
 ## Certifications & awards
 
 - **1st prize, InnovAM'26** (Stellantis × ENSAM Meknès), with team Atlas Traction
 - **Cisco**: Ethical Hacker (2026); Networking Basics, Cybersecurity, Data Science (2024)
 - **Ansys Associate Certification**: Foundations of Heat Transfer using Ansys Mechanical (2026)
+- **Google**: Foundations of Project Management (Coursera, 2026)
 - **Lean Six Sigma Yellow Belt**, ECLEE (2025)
 - Languages: Arabic (native), French (C2, TCF 2026), English (B2)
 
